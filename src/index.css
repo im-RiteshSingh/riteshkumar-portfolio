@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme {
+  --font-poster: "Bowlby One", "Archivo", Impact, sans-serif;
+  --font-script: "Playfair Display", Georgia, serif;
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #070a09;
+  --color-stage: #0c1210;
+  --color-cream: #f3eed9;
+  --color-ink-dark: #06100b;
+  --color-emerald-hot: #34d399;
+  --color-emerald-core: #10b981;
+  --color-muted: #98aba2;
+  --color-dim: #62756c;
+  --color-line: #1d2b25;
+}
+
+@layer base {
+  html {
+    background-color: #070a09;
+    color: #f3eed9;
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #070a09;
+    color: #f3eed9;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid #34d399;
+    outline-offset: 3px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile poster offset-shadow button */
+.btn-tactile {
+  border: 2px solid #040806;
+  box-shadow: 4px 4px 0 #040806;
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+.btn-tactile:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #040806;
+}
+.btn-tactile:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 #040806;
+}
+
+.btn-tactile-light {
+  border: 2px solid #040806;
+  box-shadow: 4px 4px 0 #040806, inset 2px 2px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+.btn-tactile-light:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #040806, inset 2px 2px 0 rgba(255, 255, 255, 0.7);
+}
+.btn-tactile-light:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 #040806;
+}
+
+/* Poster stroked title effect */
+.poster-title {
+  font-family: var(--font-poster);
+  -webkit-text-stroke: 0.025em #040806;
+  paint-order: stroke fill;
+  text-shadow: 0.03em 0.04em 0 #064e3b, 0.06em 0.075em 0 #040806;
+}
+
+/* Fine stage pixel grid overlay */
+.stage-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    linear-gradient(rgba(52, 211, 153, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(52, 211, 153, 0.04) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+/* CRT scanline & flicker */
+.tv-scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.28) 0px,
+    rgba(0, 0, 0, 0.28) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  animation: tv-flicker 0.16s steps(2, end) infinite;
+}
+
+.tv-glass {
+  background:
+    radial-gradient(at 24% 16%, rgba(243, 238, 217, 0.16), transparent 44%),
+    radial-gradient(circle, transparent 54%, rgba(3, 8, 6, 0.55) 100%);
+  box-shadow: inset 0 0 28px rgba(2, 6, 4, 0.85), inset 0 0 4px rgba(2, 6, 4, 0.9);
+}
+
+@keyframes tv-flicker {
+  0% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0.96;
+  }
+}
+
+@keyframes tv-roll-flash {
+  0% {
+    opacity: 0.9;
+    transform: translateY(-20%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(120%);
+  }
+}
+
+.animate-tv-roll {
+  animation: tv-roll-flash 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes orb-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orb-spin {
+  animation: orb-spin 38s linear infinite;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+@keyframes ecg-dash {
+  0% {
+    stroke-dashoffset: 320;
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.35;
+  }
+}
+
+.animate-ecg {
+  stroke-dasharray: 320;
+  animation: ecg-dash 3.2s linear infinite;
+}
+
+.reveal-stage {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-stage.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
